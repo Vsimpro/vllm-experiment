@@ -34,11 +34,15 @@ def dirwalk( path : str, filetype : str = "" ):
 #   Entrypoint
 #
 def main( repository_link : str, language : str, filetype : str = "" ):
-    repository_path = git_clone(repository_link)
     
+    # Cache git repo to test.
+    repository_path = git_clone(repository_link)
 
+    # Iterate wanted files
     files_to_check = dirwalk( repository_path, filetype )
     for file in files_to_check:
+        
+        # Build prompt with code to be tested.
         prompt = render_prompt(
             "./prompts/tweaked.jinja2",
             code_snippet = read_file( file ),
@@ -46,8 +50,11 @@ def main( repository_link : str, language : str, filetype : str = "" ):
         )
 
         print("\n" + prompt + "\n")
+        # Poll the HF "test model" API for a result. 
+        # TODO: Validate that the prompt works. 
         result = vllm_api( prompt, language )
         
+        # No Vulnerability, skip this result.
         if "No Vulnerability".lower() in result.lower():
             continue 
         
@@ -57,8 +64,9 @@ def main( repository_link : str, language : str, filetype : str = "" ):
             f.write(result)
         
     
-
 if __name__ == "__main__":
+    
+    # Ensure required paths are present
     Path("cache").mkdir(parents=True, exist_ok=True)
     Path("results").mkdir(parents=True, exist_ok=True)
     
