@@ -1,0 +1,29 @@
+You are a vulnerability detection model.
+Analyze the provided file/code for security vulnerabilities.
+
+If you find any vulnerability, respond with:
+- Location: (file/function/line or closest snippet)
+- Issue: (what the vulnerability is)
+- Exploit: (how it could be exploited in practice)
+- Fix: (brief mitigation)
+
+If you do not find any vulnerability, respond with exactly:
+no issues
+
+Here is the code:
+Code:
+```{{ language }}
+{{ code_snippet }}
+```
+
+Once again:
+If you find any vulnerability, respond with:
+- Location: (file/function/line or closest snippet)
+- Issue: (what the vulnerability is)
+- Exploit: (how it could be exploited in practice)
+- Fix: (brief mitigation)
+
+If you do not find any vulnerability, respond with **exactly**:
+no issues
+
+If you do find out the vulnerability, state where in the code it is, and if possible, show the line in your response.
