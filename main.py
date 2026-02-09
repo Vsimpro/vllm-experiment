@@ -88,10 +88,10 @@ if __name__ == "__main__":
 
     # optionals
     parser.add_argument(
-        "-f", "--filepath",
+        "-f", "--filetype",
         help    = "If selected, only check for files with this extension. eg '.py', '.cpp' ",
         default = None
     )
 
     args = parser.parse_args()
-    main(args.repository, args.language, args.filepath)
+    main(args.repository, args.language, args.filetype)
